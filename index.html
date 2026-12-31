@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sabha — Walk the hall in 3D before you book it</title>
+  <meta name="description" content="Discover Bengaluru community halls, inspect individual spaces in an interactive 3D plan, view transparent hourly rates and stackable discounts, and send booking requests." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#/" class="brand" aria-label="Sabha home">
+        <span class="brand-arch" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M5 24V13a9 9 0 0 1 18 0v11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M9.5 24V14a4.5 4.5 0 0 1 9 0v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+            <line x1="3" y1="24" x2="25" y2="24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Sabha</span>
+        <span class="brand-pill">HALLS</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#/" class="nav-link" data-nav="home">Find a hall</a>
+        <button type="button" class="nav-link nav-btn" id="nav-how-it-works">How it works</button>
+        <a href="#/bookings" class="nav-link" data-nav="bookings">My bookings</a>
+        <a href="#/bookings?focus=code" class="nav-cta">Booking code</a>
+      </nav>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#/" class="mobile-link" data-nav="home">Find a hall</a>
+      <button type="button" class="mobile-link mobile-link-btn" id="mobile-how-it-works">How it works</button>
+      <a href="#/bookings" class="mobile-link" data-nav="bookings">My bookings</a>
+      <a href="#/bookings?focus=code" class="mobile-cta">Look up booking code</a>
+    </div>
+  </header>
+
+  <main id="app-root" class="app-root" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="#/" class="brand brand-footer">
+          <span class="brand-name">Sabha</span>
+          <span class="brand-pill">HALLS</span>
+        </a>
+        <p class="footer-desc">
+          Space-wise community hall discovery and transparent hourly booking across Bengaluru.
+        </p>
+        <p class="footer-disclaimer">
+          Demonstration data: sample halls, rates, owners, and reviews are illustrative. Bookings saved on this device work offline.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="#/">Halls near you</a></li>
+          <li><a href="#/bookings">My bookings</a></li>
+          <li><a href="#/bookings?focus=code">Look up a booking code</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Booking desk</h3>
+        <ul class="footer-meta">
+          <li>Mon to Sat, 9 am to 8 pm</li>
+          <li>+91 80 4000 1200</li>
+          <li>bookings@sabha.example</li>
+        </ul>
+        <p class="footer-note">Prices shown are starting rates and exclude taxes. Rates in INR.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Add Hall Modal -->
+  <div class="modal-backdrop" id="add-hall-modal" hidden role="dialog" aria-modal="true" aria-labelledby="add-hall-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="add-hall-title">Add a community hall</h2>
+          <p class="modal-subtitle">Added halls are saved locally on this device and marked as user-submitted.</p>
+        </div>
+        <button type="button" class="icon-btn" id="close-add-hall" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="add-hall-form" class="modal-body" novalidate>
+        <div class="form-grid-2">
+          <label class="field">
+            <span>Hall name *</span>
+            <input type="text" name="name" required placeholder="e.g. Koramangala Kala Bhavan" />
+          </label>
+          <label class="field">
+            <span>Locality *</span>
+            <input type="text" name="locality" required placeholder="e.g. Koramangala 4th Block" />
+          </label>
+          <label class="field">
+            <span>City *</span>
+            <input type="text" name="city" required value="Bengaluru" />
+          </label>
+          <label class="field">
+            <span>Starting rate (₹/hr) *</span>
+            <input type="number" name="rate" required min="300" step="50" placeholder="1500" />
+          </label>
+          <label class="field">
+            <span>Max guests *</span>
+            <input type="number" name="maxGuests" required min="20" step="10" placeholder="250" />
+          </label>
+          <label class="field">
+            <span>Amenities (comma-separated)</span>
+            <input type="text" name="amenities" placeholder="AC, Stage, Parking, Kitchen" />
+          </label>
+          <label class="field">
+            <span>Opens at</span>
+            <input type="time" name="opensAt" value="07:00" />
+          </label>
+          <label class="field">
+            <span>Closes at</span>
+            <input type="time" name="closesAt" value="22:00" />
+          </label>
+          <label class="field">
+            <span>Owner name *</span>
+            <input type="text" name="ownerName" required placeholder="e.g. Ramesh Rao" />
+          </label>
+          <label class="field">
+            <span>Owner phone *</span>
+            <input type="tel" name="ownerPhone" required placeholder="+91 98450 12345" />
+          </label>
+          <label class="field">
+            <span>Weekday discount (%)</span>
+            <input type="number" name="weekdayDiscount" min="0" max="25" value="10" />
+          </label>
+          <label class="field">
+            <span>Book-ahead discount (%)</span>
+            <input type="number" name="aheadDiscount" min="0" max="25" value="10" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Full address *</span>
+          <input type="text" name="address" required placeholder="80 Feet Road, Koramangala 4th Block, Bengaluru" />
+        </label>
+        <label class="field">
+          <span>Photo URL (optional)</span>
+          <input type="url" name="photo" placeholder="https://images.unsplash.com/..." />
+        </label>
+        <p class="form-error" id="add-hall-error" hidden></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="cancel-add-hall">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save hall</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
